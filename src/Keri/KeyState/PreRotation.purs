@@ -7,15 +7,17 @@ import Prelude
 
 import Data.Either (Either(..))
 import FFI.Blake3 as Blake3
+import FFI.TextEncoder as TE
 import Keri.Cesr.Decode as Cesr
 import Keri.Cesr.DerivationCode (DerivationCode(..))
 import Keri.Cesr.Encode as CesrEncode
 
--- | Create a pre-rotation commitment for a CESR-encoded public key.
+-- | Create a pre-rotation commitment for a CESR-encoded public key:
+-- | the hash of the key in its CESR text form, as in KERI, not of its raw bytes.
 commitKey :: String -> Either String String
 commitKey cesrKey = do
-  prim <- Cesr.decode cesrKey
-  let keyHash = Blake3.hash prim.raw
+  _ <- Cesr.decode cesrKey
+  let keyHash = Blake3.hash (TE.encodeUtf8 cesrKey)
   pure (CesrEncode.encode { code: Blake2bDigest, raw: keyHash })
 
 -- | Verify that a CESR-encoded public key matches a commitment.
