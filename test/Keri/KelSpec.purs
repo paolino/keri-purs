@@ -128,7 +128,6 @@ spec = describe "Kel" do
               , signingThreshold: 1
               , nextKeys: [ commitment ]
               , nextThreshold: 1
-              , config: []
               , anchors: []
               }
             se1 = signEvent keyPair rot

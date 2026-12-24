@@ -18,7 +18,6 @@ type RotationConfig =
   , signingThreshold :: Int
   , nextKeys :: Array String
   , nextThreshold :: Int
-  , config :: Array String
   , anchors :: Array Json
   }
 
@@ -39,7 +38,6 @@ mkRotation cfg = Rotation finalData
     , witnessThreshold: 0
     , witnessesRemoved: []
     , witnessesAdded: []
-    , config: cfg.config
     , anchors: cfg.anchors
     }
 
