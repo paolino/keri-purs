@@ -3,7 +3,7 @@ module Keri.Event.Receipt
   , mkReceipt
   ) where
 
-import Data.String as String
+import FFI.TextEncoder (byteLength)
 import Keri.Crypto.Digest (computeSaid, saidPlaceholder)
 import Keri.Event (Event(..), ReceiptData)
 import Keri.Event.Serialize (serializeEvent)
@@ -25,7 +25,7 @@ mkReceipt cfg = Receipt finalData
     , sequenceNumber: cfg.sequenceNumber
     }
 
-  size0 = String.length (serializeEvent (Receipt placeholder))
+  size0 = byteLength (serializeEvent (Receipt placeholder))
   realVersion = mkVersion size0
   withVersion = placeholder { version = realVersion }
   saidJson = serializeEvent (Receipt withVersion)

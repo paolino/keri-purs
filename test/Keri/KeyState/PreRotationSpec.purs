@@ -13,6 +13,10 @@ import Test.Spec.Assertions (shouldEqual, shouldSatisfy)
 spec :: Spec Unit
 spec = describe "KeyState.PreRotation" do
   describe "commitKey" do
+    it "is the one KERIpy 1.3.5 makes" do
+      commitKey "DOkutgVP6bxoKhvPO3WfZas4pM-9gcTR8zQuTMnN7YsL" `shouldEqual` Right "FN4uVj9Tg3mpgGPP4flOkbe3EO2bTLx6N3aL05Q1geSF"
+      commitKey "DD7wiVkDMCjI_G_G1JGhJUjnjfau-y18LBkMP3jO8_UL" `shouldEqual` Right "FFTi1nuksDHBdKPozuXyaXOTykC90lpPPE1ZqqHE0yuw"
+
     it "produces a CESR-encoded commitment" do
       kp ← liftEffect mkTestKeyPair
       commitKey kp.cesrPubKey `shouldSatisfy` isRight

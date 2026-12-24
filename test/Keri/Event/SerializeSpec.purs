@@ -38,7 +38,7 @@ spec = describe "Event.Serialize" do
       { event } ← mkTestInception
       serializeEvent event `shouldSatisfy` (_ == serializeEvent event)
 
-    it "rotation ba comes before br" do
+    it "rotation br comes before ba" do
       { event } ← mkTestInception
       case event of
         Inception d → do
@@ -56,13 +56,12 @@ spec = describe "Event.Serialize" do
               , witnessThreshold: 0
               , witnessesRemoved: []
               , witnessesAdded: []
-              , config: []
               , anchors: []
               }
             json = serializeEvent (Rotation rotData)
             baPos = String.indexOf (String.Pattern "\"ba\"") json
             brPos = String.indexOf (String.Pattern "\"br\"") json
           case baPos, brPos of
-            Just ba, Just br → ba `shouldSatisfy` (_ < br)
+            Just ba, Just br → br `shouldSatisfy` (_ < ba)
             _, _ → shouldSatisfy "both found" (const false)
         _ → pure unit

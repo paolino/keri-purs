@@ -145,7 +145,6 @@ spec = describe "KeyState" do
               , signingThreshold: 1
               , nextKeys: [ commitment ]
               , nextThreshold: 1
-              , config: []
               , anchors: []
               }
           case applyEvent ks rot of
@@ -194,7 +193,6 @@ spec = describe "KeyState" do
               , signingThreshold: 0
               , nextKeys: []
               , nextThreshold: 0
-              , config: []
               , anchors: []
               }
           case applyEvent ks rot of

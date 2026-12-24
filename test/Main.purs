@@ -14,6 +14,7 @@ import Test.Keri.Crypto.Ed25519Spec as Ed25519Spec
 import Test.Keri.Event.InceptionSpec as InceptionSpec
 import Test.Keri.Event.RotationSpec as RotationSpec
 import Test.Keri.Event.InteractionSpec as InteractionSpec
+import Test.Keri.Event.KeripySpec as KeripySpec
 import Test.Keri.Event.SerializeSpec as SerializeSpec
 import Test.Keri.KelSpec as KelSpec
 import Test.Keri.KeyStateSpec as KeyStateSpec
@@ -35,6 +36,7 @@ main = runSpecAndExitProcess [ consoleReporter ] do
   RotationSpec.spec
   InteractionSpec.spec
   SerializeSpec.spec
+  KeripySpec.spec
   KelSpec.spec
   KeyStateSpec.spec
   PreRotationSpec.spec

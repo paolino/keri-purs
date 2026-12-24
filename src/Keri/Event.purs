@@ -45,7 +45,6 @@ type RotationData =
   , witnessThreshold :: Int
   , witnessesRemoved :: Array String
   , witnessesAdded :: Array String
-  , config :: Array String
   , anchors :: Array Json
   }
 

@@ -29,7 +29,6 @@ spec = describe "Event.Rotation" do
           , signingThreshold: 1
           , nextKeys: [ commitment ]
           , nextThreshold: 1
-          , config: []
           , anchors: []
           }
       case rot of
@@ -50,7 +49,6 @@ spec = describe "Event.Rotation" do
           , signingThreshold: 1
           , nextKeys: [ commitment ]
           , nextThreshold: 1
-          , config: []
           , anchors: []
           }
       eventPrefix rot `shouldEqual` eventPrefix icp
@@ -69,7 +67,6 @@ spec = describe "Event.Rotation" do
           , signingThreshold: 1
           , nextKeys: [ commitment ]
           , nextThreshold: 1
-          , config: []
           , anchors: []
           }
       eventDigest rot `shouldNotEqual` eventPrefix icp
@@ -88,7 +85,6 @@ spec = describe "Event.Rotation" do
           , signingThreshold: 1
           , nextKeys: [ commitment ]
           , nextThreshold: 1
-          , config: []
           , anchors: []
           }
       String.take 1 (eventDigest rot) `shouldEqual` "F"

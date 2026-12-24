@@ -4,7 +4,7 @@ module Keri.Event.Rotation
   ) where
 
 import Data.Argonaut.Core (Json)
-import Data.String as String
+import FFI.TextEncoder (byteLength)
 import Keri.Crypto.Digest (computeSaid, saidPlaceholder)
 import Keri.Event (Event(..), RotationData)
 import Keri.Event.Serialize (serializeEvent)
@@ -18,7 +18,6 @@ type RotationConfig =
   , signingThreshold :: Int
   , nextKeys :: Array String
   , nextThreshold :: Int
-  , config :: Array String
   , anchors :: Array Json
   }
 
@@ -39,11 +38,10 @@ mkRotation cfg = Rotation finalData
     , witnessThreshold: 0
     , witnessesRemoved: []
     , witnessesAdded: []
-    , config: cfg.config
     , anchors: cfg.anchors
     }
 
-  size0 = String.length (serializeEvent (Rotation placeholder))
+  size0 = byteLength (serializeEvent (Rotation placeholder))
   realVersion = mkVersion size0
   withVersion = placeholder { version = realVersion }
   saidJson = serializeEvent (Rotation withVersion)

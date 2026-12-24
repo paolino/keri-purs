@@ -4,7 +4,7 @@ module Keri.Event.Inception
   ) where
 
 import Data.Argonaut.Core (Json)
-import Data.String as String
+import FFI.TextEncoder (byteLength)
 import Keri.Crypto.Digest (computeSaid, saidPlaceholder)
 import Keri.Event (Event(..), InceptionData)
 import Keri.Event.Serialize (serializeEvent)
@@ -40,7 +40,7 @@ mkInception cfg = Inception finalData
     , anchors: cfg.anchors
     }
 
-  size0 = String.length (serializeEvent (Inception placeholder))
+  size0 = byteLength (serializeEvent (Inception placeholder))
 
   realVersion = mkVersion size0
 
