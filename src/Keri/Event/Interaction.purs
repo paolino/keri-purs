@@ -4,7 +4,7 @@ module Keri.Event.Interaction
   ) where
 
 import Data.Argonaut.Core (Json)
-import Data.String as String
+import FFI.TextEncoder (byteLength)
 import Keri.Crypto.Digest (computeSaid, saidPlaceholder)
 import Keri.Event (Event(..), InteractionData)
 import Keri.Event.Serialize (serializeEvent)
@@ -30,7 +30,7 @@ mkInteraction cfg = Interaction finalData
     , anchors: cfg.anchors
     }
 
-  size0 = String.length (serializeEvent (Interaction placeholder))
+  size0 = byteLength (serializeEvent (Interaction placeholder))
   realVersion = mkVersion size0
   withVersion = placeholder { version = realVersion }
   saidJson = serializeEvent (Interaction withVersion)

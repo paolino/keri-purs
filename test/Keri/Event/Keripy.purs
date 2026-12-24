@@ -1,6 +1,8 @@
 -- | Events made by KERIpy 1.3.5, the reference implementation: an
 -- | inception, an interaction and a rotation with one key, the same with
--- | eleven of twelve keys, and an inception and a rotation with witnesses.
+-- | eleven of twelve keys, an inception
+-- | and a rotation with witnesses, and an interaction with a text of more
+-- | bytes than characters.
 module Test.Keri.Event.Keripy (keripyEvents) where
 
 keripyEvents :: Array String
@@ -13,4 +15,5 @@ keripyEvents =
   , """{"v":"KERI10JSON00056a_","t":"rot","d":"EDk4l6tUaiOggvn2vWFDVtUGdLrTMS_GUbyERlrw4oCQ","i":"EAA9J01OtDg4g-O_IE2ebqzjTHCRevuoDKHcCG5PzB6J","s":"2","p":"EO9YnxWFUpPusppVd4-2XXUPAe63FslnKsxaD37zXMTq","kt":"b","k":["DOkutgVP6bxoKhvPO3WfZas4pM-9gcTR8zQuTMnN7YsL","DPpINBR_bmkMNpPv9hM2BGQDzYrioU8xs8QHNYVpI5Vl","DBl_ayPhbIUyxqvIOPrNXqeJvgx2spIDNAOb-os9No1h","DEUIoHqpQXB_PrLblMiJeoCywRl0drbeITrCc999hsT_","DJR1xs8O2jQFdSjYaUeB7Mkq1jnX4r0ndh7T73SSS-sH","DKh7ipm9iKaWhsmUqAtinYFUhxqilVQINMAdefT5FlAv","DFuGScDPzb54pf-WLt-kiRTf1FryKv41jeH03X5FZ9XK","DG4ywZdB8K-CYGEq6Z_RPYo4lEci4Ilk3SOXOPVSphU7","DBukB1t3yeP7Ps3hXNr1Ih88EDc-Yj97Dh73Y2awr3E3","DEgHWll-choVbi4Hmd5cwMUyTcbn6vHN1GJQho7FMhXd","DF4hLAmA5LOfwJchE0qgIQk3Tt_SYMDT0Dy1AcjWVFep","DBfLefsrQSDysexl5BmNbgiyjoE_6wHkpACDm4XhgIDO"],"nt":"b","n":["EEXvlA_Vp3jeV3PLcd5Bhb-Wfq67BaI9NpLtA887qWAU","EH0-iklimV1t4SQXoZX07xOyxE3rVmfhWRiIGXf-yFLi","EDeACpSOcoXjrkaxJQEksMpXbfjEnw8L_nj_iYYMY0Cc","EAALNXoXb22KL72QDdkBgscMo35vTk349eWjlg4DVuDb","ENoiCuXm1vCwcW1XyZye7SAhSFoDdgMcAbCrP95syXbt","EKLAhpZ5iYdAcg8e-vBA4kVqQR2NG3XeNaSt0EEWI0Yz","EFeb4xpdB4EsyEBLVv4G0Ow9bz8c9w3s7hDNosUg2iar","EGsijTbQ8QrBUFJqfupkvDKdOcm3slSfWTfiGzyXVopO","ELAj3tOk2GoIeu8q19WyFRiIQMrMSvzOzytshb6R_NPo","ECrNQTB9ri4rpiUslmenIyDALvLdqT8RizbX5g3qbOWp","EIlbF5Mdbj8uI1WVKIijKTarwWioBHkcIfB8TJpfZJtX","EB9DrRSrxZvztg_gXFCEwg1-huh7E3JDH86ZpK0DDBhX"],"bt":"0","br":[],"ba":[],"a":[]}"""
   , """{"v":"KERI10JSON000188_","t":"icp","d":"EMDhBqSAimjoDDucL-bkczJ0RpWT6d25FzRyLLVmd7YL","i":"EMDhBqSAimjoDDucL-bkczJ0RpWT6d25FzRyLLVmd7YL","s":"0","kt":"1","k":["DIqI4910CfGV_VLbLTy6XXLKZwm_HZQSG_N0iAG0D29c"],"nt":"1","n":["EEYFp3MrsPgzC4DZgD7o1c0_9JJSHCR2SSemUiyrTQsw"],"bt":"2","b":["BJf_yIPIC-5yN--V2bm3A9StY-YKIeYFhnaCt1uLP0MD","BLo7YR4ogsG2qksq4-x46gc2462ZI4NTRQFxUHpLnxW1"],"c":[],"a":[]}"""
   , """{"v":"KERI10JSON0001bc_","t":"rot","d":"EICVMm7AZsBozKcv6yRJph6kgO4gPuaC6GxVPMLlyaTr","i":"EMDhBqSAimjoDDucL-bkczJ0RpWT6d25FzRyLLVmd7YL","s":"1","p":"EMDhBqSAimjoDDucL-bkczJ0RpWT6d25FzRyLLVmd7YL","kt":"1","k":["DOkutgVP6bxoKhvPO3WfZas4pM-9gcTR8zQuTMnN7YsL"],"nt":"1","n":["EEXvlA_Vp3jeV3PLcd5Bhb-Wfq67BaI9NpLtA887qWAU"],"bt":"2","br":["BJf_yIPIC-5yN--V2bm3A9StY-YKIeYFhnaCt1uLP0MD"],"ba":["BEZmJ9Unc8nVzabI_SjqMex7lOaKqNQuKtMaddyNJO0H"],"a":[]}"""
+  , """{"v":"KERI10JSON0000f9_","t":"ixn","d":"EFZsWbLaOg025tcPlEAWT28PHPHw4DBIOaSCJTbCtFuh","i":"EMDhBqSAimjoDDucL-bkczJ0RpWT6d25FzRyLLVmd7YL","s":"1","p":"EMDhBqSAimjoDDucL-bkczJ0RpWT6d25FzRyLLVmd7YL","a":[{"memo":"caffè ☕ e \"tè\"\n\tdopo","n":42}]}"""
   ]

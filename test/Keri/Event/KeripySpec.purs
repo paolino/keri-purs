@@ -4,13 +4,16 @@ import Prelude
 
 import Data.Argonaut.Core (Json, toArray, toObject, toString)
 import Data.Argonaut.Parser (jsonParser)
+import Data.Array as Array
 import Data.Either (hush)
 import Data.Foldable (for_)
 import Data.Int (fromStringAs, hexadecimal)
 import Data.Maybe (Maybe(..))
+import Data.String as String
 import Data.Traversable (traverse)
 import Foreign.Object (Object, lookup)
 import Keri.Event (Event(..))
+import Keri.Event.Interaction (mkInteraction)
 import Keri.Event.Serialize (serializeEvent)
 import Test.Keri.Event.Keripy (keripyEvents)
 import Test.Spec (Spec, describe, it)
@@ -67,3 +70,16 @@ spec = describe "events made by KERIpy" do
   it "are written the same, byte for byte" do
     for_ keripyEvents \raw ->
       map serializeEvent (readEvent raw) `shouldEqual` Just raw
+
+  it "declare their size in bytes" do
+    for_ (Array.take 1 (Array.reverse keripyEvents)) \raw -> do
+      let
+        declared = case readEvent raw of
+          Just (Interaction e) -> interactionVersion
+            (mkInteraction { prefix: e.prefix, sequenceNumber: e.sequenceNumber, priorDigest: e.priorDigest, anchors: e.anchors })
+          _ -> Nothing
+      declared `shouldEqual` Just (String.take 17 (String.drop 6 raw))
+  where
+  interactionVersion = case _ of
+    Interaction e -> Just e.version
+    _ -> Nothing

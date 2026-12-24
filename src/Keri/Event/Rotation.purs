@@ -4,7 +4,7 @@ module Keri.Event.Rotation
   ) where
 
 import Data.Argonaut.Core (Json)
-import Data.String as String
+import FFI.TextEncoder (byteLength)
 import Keri.Crypto.Digest (computeSaid, saidPlaceholder)
 import Keri.Event (Event(..), RotationData)
 import Keri.Event.Serialize (serializeEvent)
@@ -41,7 +41,7 @@ mkRotation cfg = Rotation finalData
     , anchors: cfg.anchors
     }
 
-  size0 = String.length (serializeEvent (Rotation placeholder))
+  size0 = byteLength (serializeEvent (Rotation placeholder))
   realVersion = mkVersion size0
   withVersion = placeholder { version = realVersion }
   saidJson = serializeEvent (Rotation withVersion)
